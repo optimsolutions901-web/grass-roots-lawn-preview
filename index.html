@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grass Roots Lawn & Landscaping | Memphis, TN</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --forest: #1B4332;
+    --green: #2D6A4F;
+    --sage: #74C69D;
+    --light: #D8F3DC;
+    --gold: #E9C46A;
+    --earth: #6B4226;
+    --text: #111827;
+    --gray: #6B7280;
+    --white: #ffffff;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); line-height: 1.6; }
+  h1,h2,h3 { font-family: 'Outfit', sans-serif; }
+
+  /* NAV */
+  nav {
+    background: var(--forest);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; color: white; }
+  .nav-logo span { color: var(--sage); }
+  .nav-cta a {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 0.55rem 1.3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--forest) 0%, var(--green) 100%);
+    color: white;
+    padding: 5.5rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { font-size: 1.1rem; opacity: 0.88; max-width: 520px; margin: 0 auto 2rem; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px rgba(233,196,106,0.4);
+    transition: transform 0.2s;
+  }
+  .btn-gold:hover { transform: translateY(-2px); }
+  .btn-white {
+    background: transparent;
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  /* TRUST */
+  .trust {
+    background: var(--gold);
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  /* SERVICES */
+  .services { padding: 5rem 2rem; background: white; }
+  .section-label { text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--sage); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .section-title { text-align: center; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.75rem; }
+  .section-sub { text-align: center; color: var(--gray); max-width: 500px; margin: 0 auto 3rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .service-card {
+    border-left: 4px solid var(--sage);
+    background: var(--light);
+    border-radius: 0 14px 14px 0;
+    padding: 1.75rem 1.5rem;
+    transition: transform 0.2s;
+  }
+  .service-card:hover { transform: translateX(4px); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--forest); margin-bottom: 0.4rem; }
+  .service-card p { color: var(--gray); font-size: 0.9rem; }
+
+  /* WHY US */
+  .why { background: var(--light); padding: 5rem 2rem; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; max-width: 900px; margin: 2.5rem auto 0; }
+  .why-item { text-align: center; }
+  .why-num { font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 800; color: var(--green); line-height: 1; }
+  .why-item h3 { font-weight: 700; margin-bottom: 0.3rem; margin-top: 0.3rem; }
+  .why-item p { color: var(--gray); font-size: 0.9rem; }
+
+  /* ABOUT */
+  .about { background: var(--forest); color: white; padding: 5rem 2rem; }
+  .about-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .about-inner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 1rem; }
+  .about-inner p { opacity: 0.83; line-height: 1.8; margin-bottom: 1rem; }
+
+  /* CONTACT */
+  .contact { padding: 5rem 2rem; }
+  .contact-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+  .contact-box {
+    background: var(--forest);
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    margin-top: 2rem;
+  }
+  .contact-box h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+  .cta-big {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--forest);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 20px rgba(233,196,106,0.4);
+  }
+  .contact-detail { opacity: 0.75; font-size: 0.9rem; margin-top: 0.5rem; }
+
+  /* FORM */
+  .form-section { background: #F8FAF8; padding: 5rem 2rem; }
+  .form-inner { max-width: 540px; margin: 0 auto; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+  input, textarea, select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #D1D5DB;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--green); }
+  textarea { height: 120px; resize: vertical; }
+  .btn-form {
+    width: 100%;
+    background: var(--forest);
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .btn-form:hover { background: var(--green); }
+  .form-note { text-align: center; color: var(--gray); font-size: 0.78rem; margin-top: 0.75rem; }
+
+  /* FOOTER */
+  footer {
+    background: #0F2416;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: white; }
+
+  @media (max-width: 600px) { .trust { gap: 1rem; font-size: 0.8rem; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Grass<span>Roots</span> Lawn</div>
+  <div class="nav-cta"><a href="#contact">Get a Free Quote</a></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pill">ð¿ Memphis Lawn Care & Landscaping</div>
+  <h1>Rooted in Quality.<br><em>Grown</em> on Results.</h1>
+  <p>Professional lawn care, landscaping, cleanup, and pressure washing for homes and businesses across Memphis, TN.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">ð Get a Free Quote</a>
+    <a href="#services" class="btn-white">Our Services â</a>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <span>â Locally Owned</span>
+  <span>â Free Estimates</span>
+  <span>â Reliable & On-Time</span>
+  <span>â Memphis Proud</span>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Full-Service Lawn & Landscape Care</h2>
+  <p class="section-sub">Whether it's a weekly mow or a full yard transformation, we've got you covered.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">âï¸</div>
+      <h3>Lawn Mowing & Edging</h3>
+      <p>Clean, precise cuts with neat edging along driveways, sidewalks, and beds.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">ð³</div>
+      <h3>Landscaping</h3>
+      <p>Design and installation of beds, borders, and plantings to enhance your property.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">ð</div>
+      <h3>Yard Cleanup</h3>
+      <p>Leaf removal, debris hauling, and full-service seasonal yard cleanups.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">ð¦</div>
+      <h3>Pressure Washing</h3>
+      <p>Driveways, sidewalks, decks, and siding â blasted clean every time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">ð±</div>
+      <h3>Fertilization & Weed Control</h3>
+      <p>Targeted treatments to grow a thicker, greener, weed-free lawn.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">ðªµ</div>
+      <h3>Mulch & Pine Straw</h3>
+      <p>Fresh mulch and pine straw installation to protect beds and boost curb appeal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <p class="section-label">Why Choose Us</p>
+  <h2 class="section-title">Grass Roots Difference</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">100%</div>
+      <h3>Satisfaction Guaranteed</h3>
+      <p>We don't leave until the job is done right and you're happy with it.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">Free</div>
+      <h3>Estimates Always</h3>
+      <p>No pressure, no commitment â just an honest quote for your project.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">Local</div>
+      <h3>Memphis Grown</h3>
+      <p>We live and work in this community. Your yard is our reputation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <p class="section-label" style="color:var(--sage);">About Us</p>
+    <h2>Memphis Grown, Lawn Care Focused</h2>
+    <p>Grass Roots Lawn Landscaping & Clean Up is a locally owned lawn care business proudly serving Memphis and the surrounding area. We built this company from the ground up â literally â and we take pride in every yard we touch.</p>
+    <p>From routine maintenance to seasonal cleanups, our team shows up on time, works hard, and leaves your property looking better than we found it. Every time.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Ready to Get Started?</h2>
+    <p class="section-sub">Contact us today for your free, no-obligation estimate.</p>
+    <div class="contact-box">
+      <h3>ð Call or Text for a Free Quote</h3>
+      <a href="#" class="cta-big">Call Now â Free Estimate</a>
+      <p class="contact-detail">ð Serving Memphis, TN & Surrounding Areas</p>
+      <p class="contact-detail">ð MonâSat, 7amâ7pm</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+  <div class="form-inner">
+    <p class="section-label">Free Estimate</p>
+    <h2 class="section-title">Request a Quote Online</h2>
+    <p class="section-sub">We'll reach out within 24 hours.</p>
+    <div class="form-row">
+      <input type="text" placeholder="Your Name">
+      <input type="tel" placeholder="Phone Number">
+    </div>
+    <input type="email" placeholder="Email Address">
+    <input type="text" placeholder="Your Address / Neighborhood">
+    <select>
+      <option value="" disabled selected>What service do you need?</option>
+      <option>Lawn Mowing & Edging</option>
+      <option>Landscaping</option>
+      <option>Yard Cleanup</option>
+      <option>Pressure Washing</option>
+      <option>Fertilization & Weed Control</option>
+      <option>Mulch / Pine Straw</option>
+      <option>Multiple Services</option>
+    </select>
+    <textarea placeholder="Tell us about your yard and what you're looking for..."></textarea>
+    <button class="btn-form" type="button">Send My Free Quote Request â</button>
+    <p class="form-note">âï¸ Form functionality coming soon â call or text us directly for a fast response.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Grass Roots Lawn Landscaping & Clean Up</strong> Â· Memphis, TN<br>
+  <span style="margin-top:0.5rem; display:block;">Â© 2025 Grass Roots Lawn. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
